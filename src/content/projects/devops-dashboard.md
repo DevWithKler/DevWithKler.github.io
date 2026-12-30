@@ -3,9 +3,9 @@ title: DevOps Delivery Dashboard
 problem: Build, pull request, ticket and uptime data sit in four different tools, so there is no single view of how fast work ships or how stable prod is.
 solution: A Python collector pulls Jenkins, GitHub Actions, GitHub pull requests and Jira into Postgres, and a FastAPI and React page shows DORA, review, build, flow and uptime metrics in one place, all running in Docker Compose.
 tools: [Python, PostgreSQL, FastAPI, React, TypeScript, Prometheus, Docker Compose, Jenkins, GitHub Actions, Jira]
-status: in-progress
+status: live
 priority: 2
-period: 2026 – Ongoing
+period: Dec 2026
 start: '2026-12'
 ---
 
@@ -37,4 +37,4 @@ Delivery data is spread across Jenkins, GitHub Actions, GitHub pull requests and
 
 ## Outcome
 
-Runs locally in Docker Compose. Work is ongoing.
+Completed, and runs locally in Docker Compose. Hosting it in the cloud is a possible future step.
