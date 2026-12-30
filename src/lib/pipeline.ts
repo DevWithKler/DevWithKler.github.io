@@ -9,15 +9,15 @@ export interface Stage {
   instances?: number;
 }
 
-/** Modelled on the DevSecOps CI/CD pipeline project; times and output are illustrative. */
+/** Modelled on the DevSecOps pipeline project; times and output are illustrative. */
 export const STAGES: Stage[] = [
-  { name: 'Checkout', tool: 'Git', seconds: 2, cmd: '$ git checkout main', out: 'HEAD is now at a1f3c9e' },
-  { name: 'Build', tool: 'Maven · Artifactory', seconds: 48, cmd: '$ mvn -s artifactory.xml package', out: 'BUILD SUCCESS' },
-  { name: 'Static analysis', tool: 'SonarQube · Fortify', seconds: 72, cmd: '$ sonar-scanner && sourceanalyzer -scan', out: 'Quality gate passed, 0 critical findings' },
-  { name: 'SBOM and dependency scan', tool: 'CycloneDX', seconds: 36, cmd: '$ cdxgen -o bom.json && depscan --bom bom.json', out: 'bom.json written, 0 critical CVEs' },
-  { name: 'Publish artifact', tool: 'JFrog Artifactory', seconds: 9, cmd: '$ jf rt upload target/app.war libs-release/', out: 'Uploaded app-1.4.2.war' },
-  { name: 'Deploy', tool: 'Terraform · AWS EC2', seconds: 64, cmd: '$ terraform apply -auto-approve', out: 'Apply complete: 3 added, 0 changed', instances: 3 },
-  { name: 'Health check', tool: 'curl', seconds: 6, cmd: '$ curl -fsS https://app.internal/health', out: '200 OK in 84 ms' },
+  { name: 'Secret detection', tool: 'GitGuardian', seconds: 6, cmd: '$ ggshield secret scan ci', out: 'No secrets have been found' },
+  { name: 'Unit and mutation tests', tool: 'Jenkins', seconds: 48, cmd: '$ ./run-tests.sh', out: 'All tests passed' },
+  { name: 'Code and library scan', tool: 'SonarQube · Dependency-Check', seconds: 72, cmd: '$ sonar-scanner && dependency-check.sh --scan .', out: 'Quality gate passed' },
+  { name: 'Image build and scan', tool: 'Docker · Trivy · Syft', seconds: 36, cmd: '$ trivy image agent-app && syft agent-app -o cyclonedx-json', out: '0 critical vulnerabilities, SBOM written' },
+  { name: 'Infrastructure scan', tool: 'Checkov · OPA', seconds: 9, cmd: '$ checkov -d terraform/', out: 'Failed checks: 0' },
+  { name: 'Deploy', tool: 'Kubernetes · AWS EKS', seconds: 64, cmd: '$ kubectl rollout status deployment/agent-app', out: 'deployment "agent-app" successfully rolled out', instances: 3 },
+  { name: 'Cluster benchmark', tool: 'kube-bench', seconds: 2, cmd: '$ kube-bench run --targets node', out: '0 checks FAIL' },
 ];
 
 export const totalSeconds = (stages: Stage[]) => stages.reduce((n, s) => n + s.seconds, 0);
